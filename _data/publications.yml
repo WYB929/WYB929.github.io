@@ -37,37 +37,6 @@
     traits. We refer to this process as “evo by demo” and explore how it may be used to guide
     freeform evolution toward canonical structures defined by the pretrained model.
 
-- title: "EduBot – Can LLMs Solve Personalized Learning and Programming Assignments?"
-  authors:
-    - { name: Yibin Wang, equal: true }
-    - { name: Jiaxi Xie, equal: true }
-    - { name: Lakshminarayanan Subramanian, url: "https://cs.nyu.edu/~lakshmi/Lakshmi/Home.html" }
-  venue: AAAI Conference on Artificial Intelligence, AI4EDU Workshop, 2025
-  links:
-    - { label: Paper, url: "https://arxiv.org/abs/2504.17824" }
-    - { label: Workshop, url: "https://ai4ed.cc/workshops/aaai2025" }
-  image: edubot.png
-  alt: Flowchart in which a question goes to a concept or code workflow, gives an answer, and follow-up questions refine it
-  abstract: >-
-    The prevalence of Large Language Models (LLMs) is revolutionizing the process of writing
-    code. General and code LLMs have shown impressive performance in generating standalone
-    functions and code-completion tasks with one-shot queries. However, the ability to solve
-    comprehensive programming tasks with recursive requests and bug fixes remains questionable.
-    In this paper, we propose EduBot, an intelligent automated assistant system that combines
-    conceptual knowledge teaching, end-to-end code development, personalized programming through
-    recursive prompt-driven methods, and debugging with limited human interventions powered by
-    LLMs. We show that EduBot can solve complicated programming tasks consisting of sub-tasks
-    with increasing difficulties ranging from conceptual to coding questions by recursive
-    automatic prompt-driven systems without finetuning on LLMs themselves. To further evaluate
-    EduBot’s performance, we design and conduct a benchmark suite consisting of 20 scenarios in
-    algorithms, machine learning, and real-world problems. The result shows that EduBot can
-    complete most scenarios in less than 20 minutes. Based on the benchmark suites, we perform a
-    comparative study to take different LLMs as the backbone and to verify EduBot’s
-    compatibility and robustness across LLMs with varying capabilities. We believe that EduBot
-    is an exploratory approach to explore the potential of pre-trained LLMs in multi-step
-    reasoning and code generation for solving personalized assignments with knowledge learning
-    and code generation.
-
 - title: Behavior Generation with Latent Actions
   authors:
     - { name: Seungjae Lee, url: "https://sjlee.cc/" }
@@ -133,3 +102,34 @@
     learning from play data by an average of 45.7%. Further, we demonstrate for the first time
     that useful task-centric behaviors can be learned on a real-world robot purely from play
     data without any task labels or reward information.
+
+- title: "EduBot – Can LLMs Solve Personalized Learning and Programming Assignments?"
+  authors:
+    - { name: Yibin Wang, equal: true }
+    - { name: Jiaxi Xie, equal: true }
+    - { name: Lakshminarayanan Subramanian, url: "https://cs.nyu.edu/~lakshmi/Lakshmi/Home.html" }
+  venue: AAAI Conference on Artificial Intelligence, AI4EDU Workshop, 2025
+  links:
+    - { label: Paper, url: "https://arxiv.org/abs/2504.17824" }
+    - { label: Workshop, url: "https://ai4ed.cc/workshops/aaai2025" }
+  image: edubot.png
+  alt: Flowchart in which a question goes to a concept or code workflow, gives an answer, and follow-up questions refine it
+  abstract: >-
+    The prevalence of Large Language Models (LLMs) is revolutionizing the process of writing
+    code. General and code LLMs have shown impressive performance in generating standalone
+    functions and code-completion tasks with one-shot queries. However, the ability to solve
+    comprehensive programming tasks with recursive requests and bug fixes remains questionable.
+    In this paper, we propose EduBot, an intelligent automated assistant system that combines
+    conceptual knowledge teaching, end-to-end code development, personalized programming through
+    recursive prompt-driven methods, and debugging with limited human interventions powered by
+    LLMs. We show that EduBot can solve complicated programming tasks consisting of sub-tasks
+    with increasing difficulties ranging from conceptual to coding questions by recursive
+    automatic prompt-driven systems without finetuning on LLMs themselves. To further evaluate
+    EduBot’s performance, we design and conduct a benchmark suite consisting of 20 scenarios in
+    algorithms, machine learning, and real-world problems. The result shows that EduBot can
+    complete most scenarios in less than 20 minutes. Based on the benchmark suites, we perform a
+    comparative study to take different LLMs as the backbone and to verify EduBot’s
+    compatibility and robustness across LLMs with varying capabilities. We believe that EduBot
+    is an exploratory approach to explore the potential of pre-trained LLMs in multi-step
+    reasoning and code generation for solving personalized assignments with knowledge learning
+    and code generation.
