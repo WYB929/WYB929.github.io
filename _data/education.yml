@@ -1,0 +1,17 @@
+# Education on the homepage, newest first. Logos are square images in images/.
+- school: Northwestern University
+  url: https://www.northwestern.edu
+  logo: northwestern.png
+  years: 2025 – Present
+  degrees:
+    - Ph.D. in Computer Science
+  advisor: { name: Sam Kriegman, url: "https://skriegman.github.io/" }
+
+- school: New York University
+  url: https://cims.nyu.edu/dynamic/
+  logo: nyu.png
+  years: 2019 – 2024
+  degrees:
+    - M.S. in Computer Science
+    - B.A. in Computer Science and Mathematics
+  advisor: { name: Lerrel Pinto, url: "https://www.lerrelpinto.com/" }

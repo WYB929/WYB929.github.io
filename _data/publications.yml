@@ -1,0 +1,135 @@
+# Papers in the Research section of the homepage, shown in this order.
+#
+# To add a paper, copy an entry and edit it. "awards" and any link you don't have can be left out.
+# Your own name is set in bold automatically. "equal: true" adds the * for equal contribution.
+# Put the clip or image in assets/media/ (16:9, about 640x360, no sound):
+#   video: my-paper   uses my-paper.mp4, with my-paper.jpg shown while it loads
+#   focus: left       the side of a video to keep when a narrow window trims it (default: center)
+#   image: my-fig.png uses a still image instead, any shape
+
+- title: "ECo-MoE: Embodiment-Conditioned Mixture of Experts Increases the Evolvability of Robots"
+  authors:
+    - { name: Yibin Wang }
+    - { name: Muhan Li, url: "https://www.beyond-infinity.top/" }
+    - { name: Zihan Guo, url: "https://www.zihan-guo.com/" }
+    - { name: Sam Kriegman, url: "https://skriegman.github.io/" }
+  venue: International Conference on Machine Learning (ICML), 2026
+  links:
+    - { label: Paper, url: "https://arxiv.org/abs/2605.24225" }
+    - { label: Code, url: "https://github.com/phenoweave/eco-moe" }
+    - { label: Website, url: "https://eco-moe.github.io" }
+  video: eco-moe
+  alt: "Evo by demo: a predefined ant robot walks at the top, and a robot evolved from that demo walks below"
+  abstract: >-
+    In this paper, we introduce a model of evolution and learning in robots that co-optimizes a
+    distribution of latent design vectors (genotypes) and a mixture of control experts (neural
+    modules), which are gated by the latent coordinates of each decoded design (phenotype). This
+    provides a scalable alternative to co-design algorithms that either train an individual
+    policy for every robot, which is inefficient, or a monolithic universal controller for all
+    robots, which results in overly conservative structures and behaviors. Our approach lies
+    somewhere between these two extremes, preserving ancestral knowledge in a unified yet
+    modular framework in which different body plans activate and deactivate different
+    combinations of learned sensorimotor circuits for goal-directed behavior. This allows one
+    part of the controller to be overhauled to better suit new species of designs as they emerge
+    without disrupting the hard-earned knowledge contained within other expert modules. It also
+    allows pretrained expert policies to be directly plugged into the mixture, which can steer
+    evolution into otherwise unexplored areas of latent space containing desired morphological
+    traits. We refer to this process as “evo by demo” and explore how it may be used to guide
+    freeform evolution toward canonical structures defined by the pretrained model.
+
+- title: "EduBot – Can LLMs Solve Personalized Learning and Programming Assignments?"
+  authors:
+    - { name: Yibin Wang, equal: true }
+    - { name: Jiaxi Xie, equal: true }
+    - { name: Lakshminarayanan Subramanian, url: "https://cs.nyu.edu/~lakshmi/Lakshmi/Home.html" }
+  venue: AAAI Conference on Artificial Intelligence, AI4EDU Workshop, 2025
+  links:
+    - { label: Paper, url: "https://arxiv.org/abs/2504.17824" }
+    - { label: Workshop, url: "https://ai4ed.cc/workshops/aaai2025" }
+  image: edubot.png
+  alt: Flowchart in which a question goes to a concept or code workflow, gives an answer, and follow-up questions refine it
+  abstract: >-
+    The prevalence of Large Language Models (LLMs) is revolutionizing the process of writing
+    code. General and code LLMs have shown impressive performance in generating standalone
+    functions and code-completion tasks with one-shot queries. However, the ability to solve
+    comprehensive programming tasks with recursive requests and bug fixes remains questionable.
+    In this paper, we propose EduBot, an intelligent automated assistant system that combines
+    conceptual knowledge teaching, end-to-end code development, personalized programming through
+    recursive prompt-driven methods, and debugging with limited human interventions powered by
+    LLMs. We show that EduBot can solve complicated programming tasks consisting of sub-tasks
+    with increasing difficulties ranging from conceptual to coding questions by recursive
+    automatic prompt-driven systems without finetuning on LLMs themselves. To further evaluate
+    EduBot’s performance, we design and conduct a benchmark suite consisting of 20 scenarios in
+    algorithms, machine learning, and real-world problems. The result shows that EduBot can
+    complete most scenarios in less than 20 minutes. Based on the benchmark suites, we perform a
+    comparative study to take different LLMs as the backbone and to verify EduBot’s
+    compatibility and robustness across LLMs with varying capabilities. We believe that EduBot
+    is an exploratory approach to explore the potential of pre-trained LLMs in multi-step
+    reasoning and code generation for solving personalized assignments with knowledge learning
+    and code generation.
+
+- title: Behavior Generation with Latent Actions
+  authors:
+    - { name: Seungjae Lee, url: "https://sjlee.cc/" }
+    - { name: Yibin Wang }
+    - { name: Haritheja Etukuru, url: "https://haritheja.com" }
+    - { name: H. Jin Kim, url: "https://larr.snu.ac.kr/" }
+    - { name: Nur Muhammad Mahi Shafiullah, url: "https://mahis.life/" }
+    - { name: Lerrel Pinto, url: "https://www.lerrelpinto.com/" }
+  venue: International Conference on Machine Learning (ICML), 2024
+  awards:
+    - Spotlight (Top 3.5%)
+    - Outstanding Paper Award, MFM-EAI Workshop
+  links:
+    - { label: Paper, url: "https://arxiv.org/abs/2403.03181" }
+    - { label: Code, url: "https://github.com/jayLEE0301/vq_bet_official" }
+    - { label: Website, url: "https://sjlee.cc/vq-bet/" }
+  video: vq-bet
+  focus: 20%
+  alt: A mobile robot opens a kitchen drawer, places a box inside and closes it
+  abstract: >-
+    Generative modeling of complex behaviors from labeled datasets has been a longstanding
+    problem in decision making. Unlike language or image generation, decision making requires
+    modeling actions – continuous-valued vectors that are multimodal in their distribution,
+    potentially drawn from uncurated sources, where generation errors can compound in sequential
+    prediction. A recent class of models called Behavior Transformers (BeT) addresses this by
+    discretizing actions using k-means clustering to capture different modes. However, k-means
+    struggles to scale for high-dimensional action spaces or long sequences, and lacks gradient
+    information, and thus BeT suffers in modeling long-range actions. In this work, we present
+    Vector-Quantized Behavior Transformer (VQ-BeT), a versatile model for behavior generation
+    that handles multimodal action prediction, conditional generation, and partial observations.
+    VQ-BeT augments BeT by tokenizing continuous actions with a hierarchical vector quantization
+    module. Across seven environments including simulated manipulation, autonomous driving, and
+    robotics, VQ-BeT improves on state-of-the-art models such as BeT and Diffusion Policies.
+    Importantly, we demonstrate VQ-BeT’s improved ability to capture behavior modes while
+    accelerating inference speed 5x over Diffusion Policies.
+
+- title: "From Play to Policy: Conditional Behavior Generation from Uncurated Robot Data"
+  authors:
+    - { name: Zichen Jeff Cui, url: "https://jeffcui.com/" }
+    - { name: Yibin Wang }
+    - { name: Nur Muhammad Mahi Shafiullah, url: "https://mahis.life/" }
+    - { name: Lerrel Pinto, url: "https://www.lerrelpinto.com/" }
+  venue: International Conference on Learning Representations (ICLR), 2023
+  awards:
+    - Oral (Notable Top 5%)
+  links:
+    - { label: Paper, url: "https://arxiv.org/abs/2210.10047" }
+    - { label: Code, url: "https://github.com/jeffacce/play-to-policy" }
+    - { label: Website, url: "https://play-to-policy.github.io" }
+  video: c-bet
+  focus: left
+  alt: A robot arm operates the doors of a toy kitchen
+  abstract: >-
+    While large-scale sequence modeling from offline data has led to impressive performance
+    gains in natural language and image generation, directly translating such ideas to robotics
+    has been challenging. One critical reason for this is that uncurated robot demonstration
+    data, i.e. play data, collected from non-expert human demonstrators are often noisy,
+    diverse, and distributionally multi-modal. This makes extracting useful, task-centric
+    behaviors from such data a difficult generative modeling problem. In this work, we present
+    Conditional Behavior Transformers (C-BeT), a method that combines the multi-modal generation
+    ability of Behavior Transformer with future-conditioned goal specification. On a suite of
+    simulated benchmark tasks, we find that C-BeT improves upon prior state-of-the-art work in
+    learning from play data by an average of 45.7%. Further, we demonstrate for the first time
+    that useful task-centric behaviors can be learned on a real-world robot purely from play
+    data without any task labels or reward information.

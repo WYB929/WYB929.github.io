@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <title>{{ page.title }}</title>
+  {% include head.html %}
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ '/' | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/media/share.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <noscript><style>.theme, .abstract-toggle { display: none } .abstract { display: block !important; content-visibility: visible !important }</style></noscript>
+  <script defer src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</head>
+<body>
+{% assign media = '/assets/media/' | relative_url %}
+{% assign images = '/images/' | relative_url %}
+
+<nav class="bar" aria-label="Main">
+  <a href="#research">Research</a>
+  <a href="#education">Education</a>
+  <a href="{{ site.author.cv | relative_url }}">CV</a>
+  <button class="theme" type="button" data-theme-toggle aria-label="Switch between light and dark mode">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7z"/></svg>
+  </button>
+</nav>
+
+<div class="page">
+  <header class="side">
+    <img src="{{ images }}portrait.jpg" width="640" height="697" alt="Portrait of Yibin Wang">
+    <div>
+      <h1>Yibin Wang <span lang="zh-Hans">王一斌</span></h1>
+      <p class="role">{{ site.author.role }}<br>{{ site.author.employer }}</p>
+      <ul class="profiles">
+        <li><a href="mailto:{{ site.author.email }}">{% include icon.html name="email" %}Email</a></li>
+        <li><a href="{{ site.author.googlescholar }}">{% include icon.html name="googlescholar" %}Google Scholar</a></li>
+        <li><a href="https://github.com/{{ site.author.github }}">{% include icon.html name="github" %}GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">{% include icon.html name="linkedin" %}LinkedIn</a></li>
+        <li><a href="{{ site.author.orcid }}">{% include icon.html name="orcid" %}ORCID</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="bio" aria-label="About">
+      <p class="tagline">{{ page.greeting }}</p>
+      {{ content }}
+    </section>
+
+    <section id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <ol class="rows">
+      {% for p in site.data.publications %}
+        <li class="pub">
+          {% if p.video %}
+          <video data-clip="{{ media }}{{ p.video }}.mp4" poster="{{ media }}{{ p.video }}.jpg" width="640" height="360"{% if p.focus %} style="object-position: {{ p.focus }}"{% endif %} muted loop playsinline preload="none" aria-label="{{ p.alt | escape }}"></video>
+          {% elsif p.image %}
+          <img class="figure" src="{{ media }}{{ p.image }}" alt="{{ p.alt | escape }}" loading="lazy">
+          {% endif %}
+          <div>
+            <h3>{{ p.title }}</h3>
+            <p class="authors">{% for a in p.authors %}{% if a.name == page.title %}<b>{{ a.name }}</b>{% elsif a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.equal %}*{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+            <p class="venue">{{ p.venue }}</p>
+            {% if p.awards %}<p class="awards">{{ p.awards | join: " · " }}</p>{% endif %}
+          </div>
+          <div class="actions">
+            {% if p.abstract %}<button class="abstract-toggle" type="button" aria-expanded="false" aria-controls="abstract-{{ forloop.index }}">Abstract</button>{% endif %}
+            {% for l in p.links %}<a href="{{ l.url }}" aria-label="{{ l.label }}: {{ p.title | escape }}">{{ l.label }}</a>
+            {% endfor %}
+          </div>
+          {% if p.abstract %}<p class="abstract" id="abstract-{{ forloop.index }}" hidden="until-found">{{ p.abstract }}</p>{% endif %}
+        </li>
+      {% endfor %}
+      </ol>
+      <p class="key">* Equal contribution</p>
+    </section>
+
+    <section id="education" aria-labelledby="education-h">
+      <h2 id="education-h">Education</h2>
+      <ul class="rows">
+      {% for e in site.data.education %}
+        <li class="school">
+          <img src="{{ images }}{{ e.logo }}" width="180" height="180" alt="">
+          <div>
+            <h3><a href="{{ e.url }}">{{ e.school }}</a></h3>
+            <p>{{ e.degrees | join: "<br>" }}</p>
+            <p class="authors">Advisor: <a href="{{ e.advisor.url }}">{{ e.advisor.name }}</a></p>
+          </div>
+          <p class="years">{{ e.years }}</p>
+        </li>
+      {% endfor %}
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>
