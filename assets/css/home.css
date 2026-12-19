@@ -55,7 +55,9 @@ h1 span { white-space: nowrap; font-size: .68em; font-weight: 400; letter-spacin
 .profiles a:hover { text-decoration: underline; }
 .profiles svg { flex: none; width: 1.05rem; height: 1.05rem; color: var(--soft); }
 .tagline { font-size: 1.375rem; line-height: 1.35; font-weight: 560; letter-spacing: -.01em; text-wrap: balance; }
-.bio p + p { margin-top: .7em; text-wrap: pretty; }
+.bio p + p { margin-top: .7em; }
+/* Straight edges on both sides, as in a paper. The intro splits words only on phones (see below). */
+.bio p, .abstract { text-align: justify; hyphenate-limit-chars: 5 2 3; }
 @media (min-width: 1001px) and (min-height: 600px) { .side { position: sticky; top: 4.35rem; } }
 
 /* Research and education */
@@ -83,7 +85,7 @@ h3 a:hover { text-decoration: underline; }
 .abstract-toggle[aria-expanded="true"]::after { transform: translateY(.05em) rotate(225deg); }
 .abstract[hidden] { margin: 0; }
 .abstract:not([hidden]) { margin-top: .9rem; }
-.abstract { grid-column: 1 / -1; font-size: .9375rem; line-height: 1.6; color: var(--soft); text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 5 2 3; }
+.abstract { grid-column: 1 / -1; font-size: .9375rem; line-height: 1.6; color: var(--soft); hyphens: auto; -webkit-hyphens: auto; }
 .school { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr) auto; gap: 1.1rem; align-items: start; padding-block: 1.25rem; }
 .school > img { width: 100%; border-radius: 5px; }
 .school h3 { margin-bottom: .15rem; }
@@ -99,6 +101,7 @@ h3 a:hover { text-decoration: underline; }
   .profiles a { gap: .4rem; }
 }
 @media (max-width: 720px) {
+  .bio p { hyphens: auto; -webkit-hyphens: auto; }
   .side { grid-template-rows: auto 1fr; row-gap: 0; }
   .side > img { grid-row: span 2; }
   .side > div { display: contents; }
